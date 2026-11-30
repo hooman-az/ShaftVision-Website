@@ -159,6 +159,7 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
 #sv-traffic .sv-traffic-metric{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #35516c;border-radius:8px;background:#071827;color:#c8d8e5;font-size:12px}
 #sv-traffic .sv-count{display:inline-block;min-width:44px;color:#55c5ed;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
 #sv-traffic .sv-count-status{color:#91a9bc;font-size:11px}
+#sv-traffic #sv-online-widget{display:inline-flex;align-items:center;min-width:48px;min-height:24px;color:#55c5ed}
 @media(max-width:560px){#sv-traffic{align-items:flex-start;margin-left:14px;margin-right:14px}#sv-traffic .sv-traffic-metric{width:100%;justify-content:space-between}}
 </style>
 <section id="sv-traffic" aria-label="ShaftVision website visit counter">
@@ -167,6 +168,7 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
   <span class="sv-traffic-note">Sitewide page views recorded from the counter installation onward.</span>
  </div>
  <div class="sv-traffic-metric"><span>Total visits</span><span id="sv-total-visits" class="sv-count" aria-live="polite">…</span><span id="sv-counter-status" class="sv-count-status">Loading</span></div>
+ <div class="sv-traffic-metric"><span>Visitors online</span><span id="sv-online-widget"><script src="https://www.stats4u.net/s4u.js" data-id="1804136526" data-style="981" async></script></span></div>
 </section>
 <script>
 (function(){
