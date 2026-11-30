@@ -27,7 +27,50 @@
 <h1>Average Shaft Centerline Analysis</h1>
 <p class="lead">Average Shaft Centerline Analysis describes the rotor’s mean radial position within a fluid-film journal bearing. This technical guide explains how X-Y eddy-current proximity-probe DC readings, the confirmed mechanical rest reference, installed probe angles and bearing-clearance geometry are used to assess shaft position. <a href="/shaftvision-software.html">Explore ShaftVision software for reference-based DC Position analysis</a>.</p>
 <div class="panel"><strong>Important measurement distinction</strong><p>The average shaft centerline is derived from the DC component of proximity-probe signals. AC dynamic vibration and orbit analysis use different signal information. ShaftVision Core Fault Diagnostics evaluates DC Position; it is not an orbit analyzer and does not process AC waveform or full-spectrum files.</p></div>
-<h2>What does a shaft centerline plot tell an engineer?</h2>
+<style>
+.clearance-visual{margin:34px 0 38px;padding:22px;border:1px solid #29425d;border-radius:16px;background:radial-gradient(ellipse at 50% 45%,#153653 0%,#0b1c30 68%,#071426 100%);overflow:hidden}
+.clearance-visual h2{margin:0 0 8px;font-size:24px}.clearance-visual .visual-intro{margin:0 0 14px;font-size:14px}
+.clearance-stage{position:relative;max-width:590px;margin:auto}.clearance-stage svg{display:block;width:100%;height:auto}
+.clearance-stage .journal{transform-box:view-box;transform-origin:250px 180px;animation:journal-offset 6s ease-in-out infinite}
+.clearance-stage .film-pulse{animation:film-shimmer 3.6s ease-in-out infinite}
+.clearance-stage .motion-path{stroke-dasharray:4 7;animation:clearance-dash 2.5s linear infinite}
+.clearance-legend{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:center;margin:12px 0 0;color:#b3c4d4;font-size:12px}
+.clearance-legend span{display:flex;align-items:center;gap:7px}.clearance-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.clearance-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;color:#c6d7e5;font-size:12px}
+@keyframes journal-offset{0%,14%{transform:translate(0,0)}48%,67%{transform:translate(17px,-13px)}100%{transform:translate(0,0)}}
+@keyframes film-shimmer{0%,100%{opacity:.52}50%{opacity:1}}
+@keyframes clearance-dash{to{stroke-dashoffset:-44}}
+@media(prefers-reduced-motion:reduce){.clearance-stage .journal,.clearance-stage .film-pulse,.clearance-stage .motion-path{animation:none}.clearance-stage .journal{transform:translate(17px,-13px)}}
+</style><section class="clearance-visual" aria-labelledby="clearance-heading">
+<h2 id="clearance-heading">Inside the Journal Bearing: Clearance, Oil Film and Shaft Position</h2>
+<p class="visual-intro">Conceptual cross-section showing the shaft moving from a reference position to an offset running position within the bearing clearance.</p>
+<div class="clearance-stage"><svg viewBox="0 0 500 370" role="img" aria-labelledby="clearance-title clearance-desc">
+<title id="clearance-title">Journal bearing clearance and eccentric shaft position</title>
+<desc id="clearance-desc">A fixed circular bearing surrounds a smaller shaft. An animated shaft moves slightly off-centre, leaving a non-uniform oil-film clearance. The reference centre and running shaft centre are marked separately.</desc>
+<defs>
+<radialGradient id="cb-housing" cx="28%" cy="24%"><stop stop-color="#e3edf4"/><stop offset=".26" stop-color="#819bad"/><stop offset=".7" stop-color="#3a5871"/><stop offset="1" stop-color="#1a3045"/></radialGradient>
+<radialGradient id="cb-shaft" cx="28%" cy="22%"><stop stop-color="#f5fbff"/><stop offset=".25" stop-color="#c0d1dd"/><stop offset=".7" stop-color="#6b879c"/><stop offset="1" stop-color="#2a4359"/></radialGradient>
+<linearGradient id="cb-oil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c36e" stop-opacity=".16"/><stop offset=".48" stop-color="#e5ad50" stop-opacity=".78"/><stop offset="1" stop-color="#f0c36e" stop-opacity=".18"/></linearGradient>
+<filter id="cb-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="250" cy="180" r="143" fill="url(#cb-housing)" stroke="#b7cbd9" stroke-width="3"/>
+<circle cx="250" cy="180" r="119" fill="#071426" stroke="#d2e0e9" stroke-width="4"/>
+<circle cx="250" cy="180" r="105" fill="none" stroke="#5d7890" stroke-width="1.5"/>
+<circle cx="250" cy="180" r="91" fill="none" stroke="#e5b35b" stroke-opacity=".38" stroke-width="1" stroke-dasharray="3 6"/>
+<circle cx="250" cy="180" r="80" fill="none" stroke="url(#cb-oil)" stroke-width="22" class="film-pulse"/>
+<circle cx="250" cy="180" r="80" fill="none" stroke="#f0c36e" stroke-width="1.2" stroke-dasharray="2 8" opacity=".75"/>
+<g class="journal"><circle cx="250" cy="180" r="69" fill="url(#cb-shaft)" stroke="#e8f2f8" stroke-width="2.5"/><circle cx="250" cy="180" r="54" fill="none" stroke="#f5fbff" stroke-opacity=".24" stroke-width="2"/><path d="M204 151Q250 128 296 151" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></g>
+<g fill="none" stroke="#e7f1f8" stroke-width="1.4"><path d="M250 180V80M250 180H350" stroke-dasharray="4 5" opacity=".45"/></g>
+<circle cx="250" cy="180" r="5" fill="#d9e8f3" stroke="#071426" stroke-width="2"/>
+<path class="motion-path" d="M250 180L267 167" fill="none" stroke="#f0c36e" stroke-width="2.5" filter="url(#cb-glow)"/>
+<circle cx="267" cy="167" r="5" fill="#f0c36e" stroke="#fff0c8" stroke-width="1.4"/>
+<g font-family="Arial,sans-serif" font-size="11" font-weight="700">
+<text x="262" y="70" fill="#cbdce8">BEARING CENTRE</text><text x="277" y="158" fill="#f0c36e">RUNNING SHAFT CENTRE</text>
+<text x="45" y="180" fill="#f0c36e">OIL FILM</text><path d="M106 176L158 176" stroke="#f0c36e" stroke-width="1.2"/>
+<text x="250" y="351" text-anchor="middle" fill="#a9bfd0" letter-spacing="1.2">CONCEPTUAL SECTION · NOT TO SCALE</text>
+</g></svg></div>
+<div class="clearance-legend"><span><i style="background:#d9e8f3"></i>Reference / bearing centre</span><span><i style="background:#f0c36e"></i>Running shaft centre</span><span><i style="background:#dcae55"></i>Oil-film clearance region</span></div>
+<div class="clearance-caption"><span>Fixed bearing geometry</span><span>Changing shaft eccentricity</span></div></section><h2>What does a shaft centerline plot tell an engineer?</h2>
 <p>In a fluid-film journal bearing, the rotor does not normally operate exactly at the geometric centre of the bearing. Its average position is influenced by the machine's operating condition, bearing geometry, load and rotor-system characteristics. A shaft centerline view helps an engineer understand the radial location of that average position relative to a defined reference and the available bearing clearance.</p>
 <h2>What data is needed?</h2><ul>
 <li>X and Y proximity-probe DC gap readings for the relevant measurement condition.</li>
