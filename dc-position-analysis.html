@@ -35,6 +35,136 @@
 <h3>Does a DC gap reading show vibration?</h3><p>No. The DC component represents the average probe-to-shaft gap. Dynamic vibration is represented by the AC component and requires a different analysis workflow.</p>
 <h3>Why are rest/reference readings required?</h3><p>They establish the measured baseline for the installed probes. Operating readings are compared with that baseline so the calculated movement is tied to the actual reference condition rather than an assumed zero position.</p>
 <h3>Can the result be compared with bearing clearance?</h3><p>Yes, when the bearing-clearance geometry and coordinate reference are known. The appropriate circular or elliptical clearance boundary should reflect the bearing geometry entered for the assessment.</p>
+
+<style>
+.signal-lab{margin:38px 0;padding:clamp(20px,4vw,34px);border:1px solid #31516e;border-radius:18px;background:linear-gradient(145deg,#102b45,#08192c 72%);box-shadow:0 18px 55px #0005}
+.signal-lab h2{margin:0 0 12px;color:#f5f8fc;font-size:clamp(25px,4vw,34px)}
+.signal-lab h3{color:#f2c879;margin:28px 0 8px;font-size:21px}
+.signal-lab p,.signal-lab li{color:#c2d2df}
+.signal-lab .callout{padding:18px 20px;border-left:4px solid #e5b45f;background:#142f49;border-radius:8px;margin:22px 0}
+.signal-lab .callout strong{color:#fff;font-size:18px}
+.signal-lab .signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.signal-lab .signal-card{background:#0a1d31;border:1px solid #294760;border-radius:12px;padding:16px;min-width:0}
+.signal-lab .signal-card h3{margin:0 0 8px}
+.signal-lab svg{display:block;width:100%;height:auto}
+.signal-lab .tag{display:inline-block;padding:4px 9px;border:1px solid #45627b;border-radius:30px;color:#a9dff2;font-size:11px;letter-spacing:.08em;font-weight:800}
+.signal-lab .hardware{margin:20px 0;padding:12px;background:#07182a;border:1px solid #294760;border-radius:12px}
+.signal-lab .hardware-note{font-size:13px;color:#aebfce}
+.signal-lab .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.signal-lab .step{padding:13px;background:#102b45;border:1px solid #31516e;border-radius:10px}
+.signal-lab .step b{display:block;color:#f0c36e;margin-bottom:5px}
+.signal-lab .step span{font-size:13px;color:#bdcddb}
+.signal-lab .source-list{font-size:13px}
+.signal-lab .source-list a{overflow-wrap:anywhere}
+@keyframes ac-sweep{from{stroke-dashoffset:0}to{stroke-dashoffset:-160}}
+@keyframes rotor-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-5px)}}
+@keyframes probe-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.signal-lab .ac-wave{stroke-dasharray:8 6;animation:ac-sweep 4s linear infinite}
+.signal-lab .dc-shaft{transform-box:fill-box;transform-origin:center;animation:rotor-drift 3s ease-in-out infinite}
+.signal-lab .eddy{animation:probe-pulse 2.2s ease-in-out infinite}
+@media(max-width:680px){.signal-lab .signal-grid{grid-template-columns:1fr}.signal-lab .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.signal-lab .ac-wave,.signal-lab .dc-shaft,.signal-lab .eddy{animation:none}}
+</style>
+<section class="signal-lab" aria-labelledby="acdc-title">
+<span class="tag">CORE ENGINEERING CONCEPT</span>
+<h2 id="acdc-title">AC vs DC: Vibration Amplitude Is Not Shaft Position</h2>
+<p>One proximity-probe transducer system can provide both dynamic and static information. The key is to separate the changing AC component from the average DC gap level. They answer different engineering questions.</p>
+<div class="signal-grid">
+ <article class="signal-card">
+  <h3>AC component · Dynamic motion</h3>
+  <p>The alternating component represents the shaft's movement about its average position. Its amplitude is used to quantify vibration (for example, peak-to-peak or RMS, according to the monitoring convention).</p>
+  <svg viewBox="0 0 440 180" role="img" aria-label="Animated AC waveform around a constant mean level">
+   <path d="M25 90H420" stroke="#6b8296" stroke-width="1.5" stroke-dasharray="4 5"/>
+   <path d="M25 90 C45 20 65 20 85 90 S125 160 145 90 S185 20 205 90 S245 160 265 90 S305 20 325 90 S365 160 385 90 S405 40 420 90" fill="none" stroke="#57c7ef" stroke-width="4" stroke-linecap="round" class="ac-wave"/>
+   <path d="M25 25V155M25 90H420" stroke="#8299ad" stroke-width="1" opacity=".55"/>
+   <text x="30" y="16" fill="#a9dff2" font-size="12">AC amplitude</text><text x="418" y="110" text-anchor="end" fill="#a9dff2" font-size="11">time →</text>
+  </svg>
+  <p class="hardware-note">AC is the dynamic signal used for vibration waveform analysis and, with two orthogonal radial channels, orbit construction.</p>
+ </article>
+ <article class="signal-card">
+  <h3>DC component · Average gap / position</h3>
+  <p>The DC level is the mean probe-to-shaft gap voltage. With a known reference, sensitivity, calibration polarity and probe angle, its change is converted into relative shaft displacement.</p>
+  <svg viewBox="0 0 440 180" role="img" aria-label="DC mean level with small AC ripple and reference-to-running offset">
+   <path d="M25 145H420M25 20V145" stroke="#8299ad" stroke-width="1" opacity=".65"/>
+   <path d="M25 62H420" stroke="#e6b65f" stroke-width="2" stroke-dasharray="6 5"/>
+   <path d="M25 92 C45 83 65 101 85 92 S125 83 145 92 S185 101 205 92 S245 83 265 92 S305 101 325 92 S365 83 385 92 S405 101 420 92" fill="none" stroke="#f0c36e" stroke-width="3"/>
+   <path d="M75 62V92M68 62H82M68 92H82" stroke="#f0c36e" stroke-width="2"/>
+   <text x="90" y="54" fill="#f0c36e" font-size="12">Mean DC level</text><text x="88" y="116" fill="#c3d2df" font-size="11">small AC ripple</text><text x="418" y="164" text-anchor="end" fill="#a9bfd0" font-size="11">illustrative signal · not to scale</text>
+  </svg>
+  <p class="hardware-note">DC is the input domain used by ShaftVision to assess Average Shaft Centerline / DC Position. It is not a vibration amplitude or orbit.</p>
+ </article>
+</div>
+<div class="callout"><strong>SHAFTVISION — KNOW WHERE THE SHAFT IS, NOT ONLY HOW MUCH IT VIBRATES.</strong>
+<p>ShaftVision uses reference-based X-Y DC readings to calculate the average shaft position within the journal-bearing clearance. This lets an engineer assess the shaft's operating location relative to the actual reference, bearing geometry and direction-of-rotation context, and judge whether the observed position is consistent with the expected installation and clearance condition.</p>
+<p><b>Correct interpretation matters:</b> direction of rotation is one part of the engineering context; it does not by itself prove correct positioning. Assessment also depends on the machine's load, bearing design, probe orientation, calibration polarity, reference condition and OEM/commissioning baseline. ShaftVision makes the measured position and its relationship to the entered clearance visible; it does not replace those engineering checks.</p></div>
+<h3>Orbit: the path made by AC dynamic motion</h3>
+<p>An orbit is formed from the simultaneous dynamic X and Y shaft-vibration signals (AC components) plotted against each other. It visualizes the shaft's dynamic motion over time. It is not the same as the average shaft centerline, which is derived from the DC gap levels. A shaft can have a particular average DC position while its AC orbit describes the vibration around that mean position.</p>
+<div class="hardware">
+ <svg viewBox="0 0 760 290" role="img" aria-label="Conceptual orbit formed by two AC probe channels, X and Y">
+  <rect x="8" y="8" width="744" height="274" rx="14" fill="#0b2035" stroke="#31516e"/>
+  <path d="M70 145H340M205 35V255" stroke="#7d96aa" stroke-width="1.4"/>
+  <ellipse cx="205" cy="145" rx="92" ry="55" fill="none" stroke="#58c9ef" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M205 145L297 145M205 145L205 90" stroke="#e9b65d" stroke-width="2"/>
+  <circle cx="205" cy="145" r="4" fill="#f5f8fc"/>
+  <text x="205" y="24" fill="#c7d6e2" text-anchor="middle" font-size="14">AC X–Y orbit (conceptual)</text>
+  <text x="350" y="62" fill="#58c9ef" font-size="15" font-weight="700">X probe → AC-X</text>
+  <text x="350" y="91" fill="#58c9ef" font-size="15" font-weight="700">Y probe → AC-Y</text>
+  <text x="350" y="133" fill="#e9b65d" font-size="14">Simultaneous dynamic components</text>
+  <text x="350" y="159" fill="#c7d6e2" font-size="13">plotted against each other create</text>
+  <text x="350" y="182" fill="#c7d6e2" font-size="13">the orbit trace.</text>
+  <text x="350" y="226" fill="#a9bfd0" font-size="12">Average DC position is a separate</text>
+  <text x="350" y="245" fill="#a9bfd0" font-size="12">mean-location calculation.</text>
+ </svg>
+ <p class="hardware-note">The orbit shown is illustrative. Correct orbit interpretation also requires channel orientation, polarity, scaling and (where phase is needed) a reliable phase reference such as Keyphasor.</p>
+</div>
+<h3>How a non-contact eddy-current probe system works</h3>
+<p>The common Bently Nevada 3300 XL arrangement uses three matched elements: the probe, its extension cable and the Proximitor Sensor. The probe is threaded into a mounting bracket or bearing-housing port so its tip faces the conductive shaft surface across a small air gap. The Proximitor is normally mounted nearby or in a suitable instrument enclosure; it is not the probe tip itself.</p>
+<div class="hardware">
+ <svg viewBox="0 0 900 390" role="img" aria-label="Non-contact eddy-current system: power supply, Proximitor, extension cable, probe mounted in bearing housing and conductive shaft target">
+ <defs><linearGradient id="metalshaft" x1="0" x2="1"><stop stop-color="#6f879a"/><stop offset=".5" stop-color="#e2edf4"/><stop offset="1" stop-color="#60798e"/></linearGradient></defs>
+ <rect x="18" y="22" width="170" height="80" rx="10" fill="#183b58" stroke="#5d83a2" stroke-width="2"/>
+ <text x="103" y="51" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">DC POWER</text><text x="103" y="75" text-anchor="middle" fill="#f0c36e" font-size="15">−24 Vdc*</text>
+ <path d="M188 62H246" stroke="#e8bd6a" stroke-width="4"/><path d="M235 54L247 62L235 70" fill="none" stroke="#e8bd6a" stroke-width="3"/>
+ <rect x="250" y="22" width="205" height="80" rx="10" fill="#174365" stroke="#57c7ef" stroke-width="2"/>
+ <text x="352" y="52" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">PROXIMITOR</text><text x="352" y="76" text-anchor="middle" fill="#c2d5e4" font-size="13">oscillator / demodulator</text>
+ <path d="M455 62H510" stroke="#57c7ef" stroke-width="4"/><path d="M499 54L511 62L499 70" fill="none" stroke="#57c7ef" stroke-width="3"/>
+ <rect x="515" y="22" width="350" height="80" rx="10" fill="#12334d" stroke="#57c7ef" stroke-width="2"/>
+ <text x="690" y="51" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">MONITOR / DATA ACQUISITION</text><text x="690" y="76" text-anchor="middle" fill="#c2d5e4" font-size="13">DC gap + AC dynamic output</text>
+ <path d="M352 102V143H560V190" fill="none" stroke="#57c7ef" stroke-width="3"/>
+ <text x="440" y="135" fill="#a9dff2" font-size="12">matched extension cable + probe</text>
+ <rect x="80" y="190" width="740" height="166" rx="14" fill="#263f54" stroke="#a3b8c8" stroke-width="3"/>
+ <text x="102" y="217" fill="#e8f1f7" font-size="14" font-weight="700">BEARING HOUSING / PROBE MOUNT</text>
+ <rect x="160" y="245" width="560" height="75" rx="36" fill="url(#metalshaft)" stroke="#e6eef4" stroke-width="2"/>
+ <text x="440" y="289" fill="#10263a" text-anchor="middle" font-size="18" font-weight="700">CONDUCTIVE SHAFT TARGET</text>
+ <path d="M560 190V230L540 247" fill="none" stroke="#f0c36e" stroke-width="13" stroke-linecap="round"/>
+ <path d="M560 230L540 247" fill="none" stroke="#d9e7f0" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="540" cy="247" r="8" fill="#f0c36e" stroke="#fff0c8" stroke-width="2"/>
+ <path d="M540 235Q522 226 507 237M540 235Q557 226 573 237" fill="none" stroke="#f0c36e" stroke-width="2" stroke-dasharray="4 4" class="eddy"/>
+ <text x="600" y="230" fill="#f0c36e" font-size="13">Probe tip / sensing gap</text>
+ <text x="105" y="343" fill="#c1d0dc" font-size="12">Probe body secured in the bearing-housing bracket</text>
+ </svg>
+ <p class="hardware-note">Simplified functional diagram, not a wiring or installation drawing. Actual cable routing, grounding, barriers, connector arrangement and mounting clearances must follow the exact transducer-system manual and hazardous-area design.</p>
+</div>
+<div class="steps">
+ <div class="step"><b>01 · Power</b><span>The compatible Proximitor receives its specified negative DC supply and generates a high-frequency excitation for the probe circuit.</span></div>
+ <div class="step"><b>02 · Eddy currents</b><span>The probe coil creates an electromagnetic field. Eddy currents induced in the conductive shaft target change the coil's electrical loading as the gap changes.</span></div>
+ <div class="step"><b>03 · Signal conversion</b><span>The Proximitor conditions and demodulates this change, producing a voltage related to probe-to-target gap within the calibrated linear range.</span></div>
+ <div class="step"><b>04 · AC + DC</b><span>The monitor can separate the average DC gap level from the superimposed dynamic AC component for position and vibration applications.</span></div>
+</div>
+<p><b>About −24 Vdc and −18 Vdc:</b> do not treat these values as interchangeable choices. The Bently Nevada 3300 XL 8 mm datasheet specifies a supply operating range of −17.5 to −26 Vdc without barriers (and −23 to −26 Vdc with barriers). Other legacy transducer families and monitor configurations may require a different supply; Bently Nevada documentation, for example, identifies −18 Vdc for the 3000 transducer and −24 Vdc for 3300/7200 families. Always verify the exact probe/extension/Proximitor model, monitor power configuration and barrier arrangement before wiring.</p>
+<p><b>Installation point:</b> the probe is mounted on the bearing housing and senses the shaft without contact. Its output is meaningful only when the probe system is correctly selected, gapped, calibrated for the target material, and kept within its linear range. Probe, extension cable and Proximitor must be a compatible matched system; cable length and target material affect calibration and performance.</p>
+<h3>From sensor voltage to ShaftVision position assessment</h3>
+<p>For each radial channel, the operating reading is compared with its recorded reference reading. The voltage change is converted using the applicable sensitivity and polarity, then resolved using the installed probe angle into the machine coordinate system. The X and Y contributions define the relative shaft-position change from the true reference. ShaftVision then displays the resulting average position against the entered bearing-clearance geometry.</p>
+<div class="callout"><strong>What the engineer can evaluate</strong>
+<ul><li>Where the shaft's average operating position lies within the bearing clearance.</li><li>Whether the calculated position is consistent with the known reference and the machine's expected operating condition.</li><li>Whether the position approaches or exceeds the entered circular or elliptical clearance boundary.</li><li>Whether the observed position is plausible for the rotation direction and loading arrangement, subject to OEM guidance and machine-specific baseline data.</li></ul>
+</div>
+<p class="source-list"><b>Technical references — Bently Nevada / Baker Hughes:</b><br>
+<a href="https://www.bakerhughes.com/bently-nevada/sensors/proximity-sensors" target="_blank" rel="noopener">Bently Nevada: Proximity Probes, Sensors &amp; Transducer Systems</a> — system components and static-position/dynamic-vibration applications.<br>
+<a href="https://dam.bakerhughes.com/m/23d2a1de24360b13/original/3300-XL-8mm-Proximity-Transducer-System-Datasheet-141194-pdf.pdf" target="_blank" rel="noopener">3300 XL 8 mm Proximity Transducer System Datasheet (141194)</a> — system architecture and electrical specifications.<br>
+<a href="https://dam.bakerhughes.com/m/7a79b853504f738/original/3300-XL-NSv-Proximity-Transducer-System-Datasheet-147385-pdf.pdf" target="_blank" rel="noopener">3300 XL NSv Proximity Transducer System Datasheet (147385)</a> — −24 Vdc nominal supply and detailed operating limits.<br>
+<a href="https://www.bakerhughes.com/bently-nevada/orbit-home/orbit-article/proximity-probe-system-interchangeability-dont-build" target="_blank" rel="noopener">Bently Nevada: Proximity Probe System Interchangeability</a> — matched probe, cable and Proximitor system considerations.</p>
+</section>
+
 <h2>What ShaftVision does</h2><p>ShaftVision – Core Fault Diagnostics organizes these inputs and assesses Average Shaft Centerline (DC Position). It helps the engineer review the calculated radial position relative to the defined reference and bearing clearance. It is not a general vibration data collector or an AC signal analyzer.</p>
 <h2>Continue reading</h2><ul><li><a href="/shaft-centerline-analysis.html">Shaft Centerline Analysis</a></li><li><a href="/shaft-position-monitoring.html">Shaft Position Monitoring</a></li><li><a href="/journal-bearing-oil-film.html">Journal Bearing Oil Film and Shaft Position</a></li><li><a href="/proximity-probe-technology.html">Eddy-Current Proximity Probe Technology</a></li>
 <li><a href="/ruston-ta1750-field-balancing.html">Ruston TA-1750 field-balancing case study</a></li></ul>
