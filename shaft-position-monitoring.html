@@ -16,7 +16,22 @@
 <meta name="twitter:description" content="Understand radial shaft position monitoring with orthogonal proximity probes, DC gap readings, reference conditions and journal-bearing clearance.">
 <meta name="twitter:image" content="https://shaftvision-website.onrender.com/shaftvision-icon.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Shaft Position Monitoring in Rotating Machinery","url":"https://shaftvision-website.onrender.com/shaft-position-monitoring.html","isPartOf":{"@type":"WebSite","name":"ShaftVision","url":"https://shaftvision-website.onrender.com/"}}</script>
-<style>:root{color-scheme:dark;--bg:#071426;--panel:#102943;--line:#29425d;--ink:#eef5fc;--muted:#b3c4d4;--blue:#55c5ed}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,system-ui,sans-serif}.wrap{width:min(940px,calc(100% - 40px));margin:auto}header,footer{padding:18px 0;background:#0a1a2d;border-bottom:1px solid var(--line)}footer{margin-top:65px;border-top:1px solid var(--line);border-bottom:0;color:var(--muted)}a{color:var(--blue)}.brand{color:white;text-decoration:none;font-weight:800}.brand span{color:var(--blue)}nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px}nav a{text-decoration:none}main{padding:62px 0}.eyebrow{color:var(--blue);font-size:12px;letter-spacing:.16em;font-weight:800}h1{font-size:clamp(35px,6vw,56px);line-height:1.1;margin:15px 0}h2{font-size:27px;margin-top:40px}p,li{color:var(--muted)}.lead{font-size:19px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:26px 0}.cta{display:inline-block;padding:12px 17px;background:var(--blue);color:#071426;border-radius:7px;text-decoration:none;font-weight:700;margin-top:18px}</style><script type="application/ld+json">
+<style>:root{color-scheme:dark;--bg:#071426;--panel:#102943;--line:#29425d;--ink:#eef5fc;--muted:#b3c4d4;--blue:#55c5ed}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,system-ui,sans-serif}.wrap{width:min(940px,calc(100% - 40px));margin:auto}header,footer{padding:18px 0;background:#0a1a2d;border-bottom:1px solid var(--line)}footer{margin-top:65px;border-top:1px solid var(--line);border-bottom:0;color:var(--muted)}a{color:var(--blue)}.brand{color:white;text-decoration:none;font-weight:800}.brand span{color:var(--blue)}nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px}nav a{text-decoration:none}main{padding:62px 0}.eyebrow{color:var(--blue);font-size:12px;letter-spacing:.16em;font-weight:800}h1{font-size:clamp(35px,6vw,56px);line-height:1.1;margin:15px 0}h2{font-size:27px;margin-top:40px}p,li{color:var(--muted)}.lead{font-size:19px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:26px 0}.cta{display:inline-block;padding:12px 17px;background:var(--blue);color:#071426;border-radius:7px;text-decoration:none;font-weight:700;margin-top:18px}
+.position-guide{margin:38px 0;padding:26px;background:linear-gradient(145deg,#102943,#0b1d31);border:1px solid #35516d;border-radius:16px}
+.position-guide h2{margin-top:0}.position-guide .intro{max-width:780px}
+.position-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.position-card{background:#091a2b;border:1px solid #29425d;border-radius:12px;padding:16px;min-width:0}
+.position-card h3{margin:0 0 8px;color:#eef5fc}.position-card svg{display:block;width:100%;height:auto}
+.position-card p{font-size:14px;margin:8px 0 0}
+.position-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#c4d3e0;margin-top:14px}
+.position-legend span{display:inline-flex;align-items:center;gap:7px}
+.position-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.position-callout{margin-top:18px;padding:15px 17px;border-left:3px solid #e4b85e;background:#142b40;border-radius:7px}
+.position-callout strong{color:#f3cb78}
+.position-guide .caveat{font-size:13px;color:#9fb3c7;margin-bottom:0}
+@media(max-width:680px){.position-grid{grid-template-columns:1fr}.position-guide{padding:18px}}
+@media(prefers-reduced-motion:reduce){.rotation-flow{animation:none!important}}
+</style><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Does a shaft-position value show vibration severity?","acceptedAnswer":{"@type":"Answer","text":"No. A DC shaft-position value describes the average probe-to-shaft gap relative to the probe mounting reference. Vibration severity is assessed from dynamic measurements and should not be inferred from the DC position alone."}},
 {"@type":"Question","name":"Can shaft position change when machine load changes?","acceptedAnswer":{"@type":"Answer","text":"Yes. Operating load, temperature, process conditions and rotor-system behaviour can influence the mean shaft position. Comparisons are most useful when the reference, probe configuration and operating conditions are documented."}},
@@ -32,6 +47,59 @@
 <h2>What influences the measured position?</h2><p>Interpretation depends on the probe mounting reference, installed probe angles, sensitivity, shaft target condition, bearing geometry and operating state. A meaningful comparison also requires a consistent reference/rest condition. Changes in load, temperature and rotor-system behaviour can affect the operating position.</p>
 <h2>From readings to an engineering assessment</h2><ol><li>Confirm the measurement channels, probe orientation and calibration/sensitivity.</li><li>Record the mechanical rest/reference condition.</li><li>Capture the operating X-Y DC readings.</li><li>Calculate the shaft position in the agreed coordinate system.</li><li>Compare the result with bearing clearance and the engineering reference.</li></ol>
 <h2>ShaftVision for average shaft position</h2><p>ShaftVision – Core Fault Diagnostics is designed for Average Shaft Centerline (DC Position) assessment using X/Y proximity-probe DC readings, a confirmed reference/rest position and bearing-clearance information. It does not analyze AC vibration, orbit, waveform or full-spectrum files.</p>
+
+
+<section class="position-guide" aria-labelledby="rotation-position-title">
+<div class="eyebrow">STEP 4 · ENGINEERING INTERPRETATION</div>
+<h2 id="rotation-position-title">Rotation Direction Changes How Shaft Position Is Interpreted</h2>
+<p class="intro">A DC shaft-centerline result becomes more useful when it is interpreted with the machine’s actual direction of rotation. The following conceptual views illustrate the preferred lower-half screening regions used in this ShaftVision guidance—not a universal bearing rule.</p>
+<div class="position-grid">
+ <article class="position-card">
+  <h3>Clockwise (CW)</h3>
+  <svg viewBox="0 0 320 270" role="img" aria-label="Conceptual journal-bearing cross-section showing clockwise rotation and a shaft center position in the lower-left preferred screening region">
+   <defs><marker id="cwArrowSV" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#55c5ed"/></marker></defs>
+   <circle cx="160" cy="126" r="91" fill="#102943" stroke="#91a9bf" stroke-width="5"/>
+   <circle cx="160" cy="126" r="65" fill="none" stroke="#4d6b86" stroke-width="1.5" stroke-dasharray="4 5"/>
+   <path d="M160 126 L114 172" stroke="#e4b85e" stroke-width="3" stroke-dasharray="5 4"/>
+   <circle cx="160" cy="126" r="4" fill="#eef5fc"/>
+   <circle cx="114" cy="172" r="35" fill="#b7c6d2" stroke="#eef5fc" stroke-width="3"/>
+   <circle cx="114" cy="172" r="5" fill="#e4b85e"/>
+   <path d="M218 54 A82 82 0 0 1 240 145" fill="none" stroke="#55c5ed" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#cwArrowSV)" class="rotation-flow"><animate attributeName="stroke-dashoffset" values="0;-34" dur="2s" repeatCount="indefinite"/></path>
+   <text x="160" y="18" text-anchor="middle" fill="#9fb3c7" font-size="11">UPPER HALF · CAUTION ZONE</text>
+   <text x="72" y="232" fill="#f3cb78" font-size="12" font-weight="700">7–8 o’clock</text>
+   <text x="72" y="248" fill="#c4d3e0" font-size="10">Preferred screening region</text>
+   <text x="160" y="139" dx="8" fill="#eef5fc" font-size="10">Bearing center</text>
+  </svg>
+  <p>For clockwise rotation, the ShaftVision interpretation guide treats the lower-left region (approximately 7–8 o’clock) as the preferred screening region, subject to the machine’s geometry and load.</p>
+ </article>
+ <article class="position-card">
+  <h3>Counter-clockwise (CCW)</h3>
+  <svg viewBox="0 0 320 270" role="img" aria-label="Conceptual journal-bearing cross-section showing counter-clockwise rotation and a shaft center position in the lower-right preferred screening region">
+   <defs><marker id="ccwArrowSV" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#55c5ed"/></marker></defs>
+   <circle cx="160" cy="126" r="91" fill="#102943" stroke="#91a9bf" stroke-width="5"/>
+   <circle cx="160" cy="126" r="65" fill="none" stroke="#4d6b86" stroke-width="1.5" stroke-dasharray="4 5"/>
+   <path d="M160 126 L206 172" stroke="#e4b85e" stroke-width="3" stroke-dasharray="5 4"/>
+   <circle cx="160" cy="126" r="4" fill="#eef5fc"/>
+   <circle cx="206" cy="172" r="35" fill="#b7c6d2" stroke="#eef5fc" stroke-width="3"/>
+   <circle cx="206" cy="172" r="5" fill="#e4b85e"/>
+   <path d="M102 54 A82 82 0 0 0 80 145" fill="none" stroke="#55c5ed" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#ccwArrowSV)" class="rotation-flow"><animate attributeName="stroke-dashoffset" values="0;34" dur="2s" repeatCount="indefinite"/></path>
+   <text x="160" y="18" text-anchor="middle" fill="#9fb3c7" font-size="11">UPPER HALF · CAUTION ZONE</text>
+   <text x="190" y="232" fill="#f3cb78" font-size="12" font-weight="700">4–5 o’clock</text>
+   <text x="190" y="248" fill="#c4d3e0" font-size="10">Preferred screening region</text>
+   <text x="160" y="139" dx="-85" fill="#eef5fc" font-size="10">Bearing center</text>
+  </svg>
+  <p>For counter-clockwise rotation, the corresponding preferred screening region in this guide is the lower-right area (approximately 4–5 o’clock).</p>
+ </article>
+</div>
+<div class="position-legend">
+ <span><i class="position-dot" style="background:#eef5fc"></i>Bearing center</span>
+ <span><i class="position-dot" style="background:#b7c6d2"></i>Average shaft center</span>
+ <span><i class="position-dot" style="background:#e4b85e"></i>Centerline displacement</span>
+ <span><i class="position-dot" style="background:#55c5ed"></i>Rotation direction</span>
+</div>
+<div class="position-callout"><strong>Important diagnostic distinction</strong><p>Position in the upper half is a warning cue that may be consistent with probable misalignment and deserves investigation. A position in the lower half, by itself, does not establish that the machine is healthy. Likewise, being outside a preferred sector is not a stand-alone diagnosis.</p></div>
+<p class="caveat">Conceptual illustration · not to scale. Confirm rotation as viewed from the correct machine end, driver-to-driven arrangement, probe angles and polarity, bearing design, load direction, OEM limits and the machine’s established baseline before drawing a fault conclusion. Rotation direction alone cannot prove correct shaft installation or diagnose misalignment.</p>
+</section>
 
 <h2>Common questions about shaft position monitoring</h2>
 <h3>Does a shaft-position value show vibration severity?</h3>
