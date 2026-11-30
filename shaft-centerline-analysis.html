@@ -64,36 +64,62 @@
 .cc-ellipse{display:none}.cc-diagram[data-model="ellipse"] .cc-circle{display:none}.cc-diagram[data-model="ellipse"] .cc-ellipse{display:block}
 @media(max-width:700px){.cc-layout{grid-template-columns:1fr}.clearance-checker{padding:17px}}
 @media(prefers-reduced-motion:reduce){.cc-shaft-group{transition:none}}
+
+.rotation-diagrams{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.rotation-card{background:#091a2b;border:1px solid #29425d;border-radius:12px;padding:14px;min-width:0}
+.rotation-card h3{margin:0;color:#eef5fc;font-size:16px}.rotation-card svg{width:100%;height:auto;display:block}.rotation-card p{font-size:13px;margin:8px 0 0}
+.hydro-callout{background:#142b40;border-left:3px solid #e4b85e;padding:15px 18px;border-radius:8px;margin-top:18px}.hydro-callout strong{color:#f3cb78}.hydro-callout p{margin:7px 0 0}
+@media(max-width:720px){.rotation-diagrams{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rotation-card animate{display:none}}
 </style><section class="clearance-visual" aria-labelledby="clearance-heading">
-<h2 id="clearance-heading">Inside the Journal Bearing: Clearance, Oil Film and Shaft Position</h2>
-<p class="visual-intro">Conceptual cross-section showing the shaft moving from a reference position to an offset running position within the bearing clearance.</p>
-<div class="clearance-stage"><svg viewBox="0 0 500 370" role="img" aria-labelledby="clearance-title clearance-desc">
-<title id="clearance-title">Journal bearing clearance and eccentric shaft position</title>
-<desc id="clearance-desc">A fixed circular bearing surrounds a smaller shaft. An animated shaft moves slightly off-centre, leaving a non-uniform oil-film clearance. The reference centre and running shaft centre are marked separately.</desc>
-<defs>
-<radialGradient id="cb-housing" cx="28%" cy="24%"><stop stop-color="#e3edf4"/><stop offset=".26" stop-color="#819bad"/><stop offset=".7" stop-color="#3a5871"/><stop offset="1" stop-color="#1a3045"/></radialGradient>
-<radialGradient id="cb-shaft" cx="28%" cy="22%"><stop stop-color="#f5fbff"/><stop offset=".25" stop-color="#c0d1dd"/><stop offset=".7" stop-color="#6b879c"/><stop offset="1" stop-color="#2a4359"/></radialGradient>
-<linearGradient id="cb-oil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c36e" stop-opacity=".16"/><stop offset=".48" stop-color="#e5ad50" stop-opacity=".78"/><stop offset="1" stop-color="#f0c36e" stop-opacity=".18"/></linearGradient>
-<filter id="cb-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<circle cx="250" cy="180" r="143" fill="url(#cb-housing)" stroke="#b7cbd9" stroke-width="3"/>
-<circle cx="250" cy="180" r="119" fill="#071426" stroke="#d2e0e9" stroke-width="4"/>
-<circle cx="250" cy="180" r="105" fill="none" stroke="#5d7890" stroke-width="1.5"/>
-<circle cx="250" cy="180" r="91" fill="none" stroke="#e5b35b" stroke-opacity=".38" stroke-width="1" stroke-dasharray="3 6"/>
-<circle cx="250" cy="180" r="80" fill="none" stroke="url(#cb-oil)" stroke-width="22" class="film-pulse"/>
-<circle cx="250" cy="180" r="80" fill="none" stroke="#f0c36e" stroke-width="1.2" stroke-dasharray="2 8" opacity=".75"/>
-<g class="journal"><circle cx="250" cy="180" r="69" fill="url(#cb-shaft)" stroke="#e8f2f8" stroke-width="2.5"/><circle cx="250" cy="180" r="54" fill="none" stroke="#f5fbff" stroke-opacity=".24" stroke-width="2"/><path d="M204 151Q250 128 296 151" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></g>
-<g fill="none" stroke="#e7f1f8" stroke-width="1.4"><path d="M250 180V80M250 180H350" stroke-dasharray="4 5" opacity=".45"/></g>
-<circle cx="250" cy="180" r="5" fill="#d9e8f3" stroke="#071426" stroke-width="2"/>
-<path class="motion-path" d="M250 180L267 167" fill="none" stroke="#f0c36e" stroke-width="2.5" filter="url(#cb-glow)"/>
-<circle cx="267" cy="167" r="5" fill="#f0c36e" stroke="#fff0c8" stroke-width="1.4"/>
-<g font-family="Arial,sans-serif" font-size="11" font-weight="700">
-<text x="262" y="70" fill="#cbdce8">BEARING CENTRE</text><text x="277" y="158" fill="#f0c36e">RUNNING SHAFT CENTRE</text>
-<text x="45" y="180" fill="#f0c36e">OIL FILM</text><path d="M106 176L158 176" stroke="#f0c36e" stroke-width="1.2"/>
-<text x="250" y="351" text-anchor="middle" fill="#a9bfd0" letter-spacing="1.2">CONCEPTUAL SECTION · NOT TO SCALE</text>
-</g></svg></div>
-<div class="clearance-legend"><span><i style="background:#d9e8f3"></i>Reference / bearing centre</span><span><i style="background:#f0c36e"></i>Running shaft centre</span><span><i style="background:#dcae55"></i>Oil-film clearance region</span></div>
-<div class="clearance-caption"><span>Fixed bearing geometry</span><span>Changing shaft eccentricity</span></div></section><h2>What does a shaft centerline plot tell an engineer?</h2>
+<h2 id="clearance-heading">The Hydrodynamic Wedge: Why the Shaft Must Run Eccentrically</h2>
+<p class="visual-intro">In a conventional fixed-geometry cylindrical journal bearing, the loaded shaft centre settles away from the bearing centre. Rotation drags oil into a converging gap; pressure develops in the oil film and supports the applied load.</p>
+<div class="rotation-diagrams">
+<article class="rotation-card">
+<h3>Clockwise rotation · load downward</h3>
+<svg viewBox="0 0 360 330" role="img" aria-label="Clockwise rotating journal with its centre displaced downward by the load. A converging oil wedge is shown on the lower-right approaching the minimum film thickness region.">
+<defs><radialGradient id="cwShell"><stop stop-color="#d8e6ef"/><stop offset=".7" stop-color="#7893a7"/><stop offset="1" stop-color="#314e66"/></radialGradient><radialGradient id="cwJournal"><stop stop-color="#f4fbff"/><stop offset=".65" stop-color="#9fb6c7"/><stop offset="1" stop-color="#405d73"/></radialGradient><marker id="cwOilArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#e8b85f"/></marker></defs>
+<circle cx="180" cy="155" r="125" fill="url(#cwShell)" stroke="#c5d8e5" stroke-width="3"/><circle cx="180" cy="155" r="105" fill="#071426" stroke="#d5e4ed" stroke-width="4"/>
+<path d="M180 155L180 232" stroke="#9db3c5" stroke-dasharray="4 5"/><circle cx="180" cy="155" r="4" fill="#eef5fc"/>
+<path d="M180 232L180 278" stroke="#f0c36e" stroke-width="3" marker-end="url(#cwOilArrow)"/><text x="194" y="275" fill="#f0c36e" font-size="12">Applied load</text>
+<circle cx="180" cy="205" r="68" fill="url(#cwJournal)" stroke="#eef5fc" stroke-width="3"/><circle cx="180" cy="205" r="5" fill="#f0c36e"/>
+<path d="M180 155L180 205" stroke="#f0c36e" stroke-dasharray="4 4" stroke-width="2"/>
+<path d="M266 85A110 110 0 0 1 290 177" fill="none" stroke="#55c5ed" stroke-width="4" stroke-linecap="round"/><path d="M284 167L291 180L299 166" fill="none" stroke="#55c5ed" stroke-width="3"/>
+<text x="260" y="66" fill="#55c5ed" font-size="12" font-weight="700">CW</text>
+<path d="M221 165Q238 172 243 192" fill="none" stroke="#e8b85f" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 7"><animate attributeName="stroke-dashoffset" values="0;-30" dur="1.6s" repeatCount="indefinite"/></path>
+<path d="M235 180L244 195L226 191" fill="none" stroke="#e8b85f" stroke-width="2.5"/>
+<text x="248" y="215" fill="#f0c36e" font-size="11">Converging</text><text x="248" y="229" fill="#f0c36e" font-size="11">oil wedge</text>
+<path d="M180 155L180 137" stroke="#eef5fc" stroke-width="1"/><text x="188" y="130" fill="#dce9f2" font-size="10">Bearing centre</text>
+<text x="180" y="318" text-anchor="middle" fill="#9fb3c7" font-size="10">SCHEMATIC · NOT TO SCALE</text>
+</svg>
+<p>With the load downward, the journal centre is displaced toward the load. For clockwise rotation, the converging wedge approaches the minimum-film region from the lower-right side in this schematic.</p>
+</article>
+<article class="rotation-card">
+<h3>Counter-clockwise rotation · load downward</h3>
+<svg viewBox="0 0 360 330" role="img" aria-label="Counter-clockwise rotating journal with its centre displaced downward by the load. A converging oil wedge is shown on the lower-left approaching the minimum film thickness region.">
+<defs><radialGradient id="ccwShell"><stop stop-color="#d8e6ef"/><stop offset=".7" stop-color="#7893a7"/><stop offset="1" stop-color="#314e66"/></radialGradient><radialGradient id="ccwJournal"><stop stop-color="#f4fbff"/><stop offset=".65" stop-color="#9fb6c7"/><stop offset="1" stop-color="#405d73"/></radialGradient></defs>
+<circle cx="180" cy="155" r="125" fill="url(#ccwShell)" stroke="#c5d8e5" stroke-width="3"/><circle cx="180" cy="155" r="105" fill="#071426" stroke="#d5e4ed" stroke-width="4"/>
+<path d="M180 155L180 232" stroke="#9db3c5" stroke-dasharray="4 5"/><circle cx="180" cy="155" r="4" fill="#eef5fc"/>
+<path d="M180 232L180 278" stroke="#f0c36e" stroke-width="3"/><path d="M173 266L180 280L187 266" fill="none" stroke="#f0c36e" stroke-width="2"/><text x="194" y="275" fill="#f0c36e" font-size="12">Applied load</text>
+<circle cx="180" cy="205" r="68" fill="url(#ccwJournal)" stroke="#eef5fc" stroke-width="3"/><circle cx="180" cy="205" r="5" fill="#f0c36e"/>
+<path d="M180 155L180 205" stroke="#f0c36e" stroke-dasharray="4 4" stroke-width="2"/>
+<path d="M94 85A110 110 0 0 0 70 177" fill="none" stroke="#55c5ed" stroke-width="4" stroke-linecap="round"/><path d="M76 167L69 180L61 166" fill="none" stroke="#55c5ed" stroke-width="3"/>
+<text x="76" y="66" fill="#55c5ed" font-size="12" font-weight="700">CCW</text>
+<path d="M139 165Q122 172 117 192" fill="none" stroke="#e8b85f" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 7"><animate attributeName="stroke-dashoffset" values="0;30" dur="1.6s" repeatCount="indefinite"/></path>
+<path d="M125 180L116 195L134 191" fill="none" stroke="#e8b85f" stroke-width="2.5"/>
+<text x="32" y="215" fill="#f0c36e" font-size="11">Converging</text><text x="32" y="229" fill="#f0c36e" font-size="11">oil wedge</text>
+<path d="M180 155L180 137" stroke="#eef5fc" stroke-width="1"/><text x="188" y="130" fill="#dce9f2" font-size="10">Bearing centre</text>
+<text x="180" y="318" text-anchor="middle" fill="#9fb3c7" font-size="10">SCHEMATIC · NOT TO SCALE</text>
+</svg>
+<p>When rotation reverses, the converging wedge switches sides. The load direction, rotation direction and bearing geometry together determine the operating attitude angle.</p>
+</article>
+</div>
+<div class="clearance-legend"><span><i style="background:#d9e8f3"></i>Bearing centre</span><span><i style="background:#f0c36e"></i>Journal centre / eccentricity</span><span><i style="background:#e8b85f"></i>Converging oil wedge</span><span><i style="background:#55c5ed"></i>Rotation direction</span></div>
+<div class="hydro-callout"><strong>Engineering principle</strong><p>For a conventional plain cylindrical bearing with no geometric preload, a perfectly concentric journal has a constant film thickness and cannot generate the hydrodynamic pressure needed to support a steady load. Eccentricity creates the converging wedge. The rotating journal drags lubricant into this narrowing clearance; pressure rises in the film and balances the applied load at the equilibrium position.</p></div>
+<p class="caveat">The diagram assumes a downward load and a conventional fixed-geometry circular journal bearing. If the load direction changes, the equilibrium shaft position and attitude angle change. The converging wedge side also changes with rotation direction. Actual film pressure and minimum film thickness require bearing geometry, speed, viscosity, load, temperature and a solution of the Reynolds equation.</p>
+</section><h2>What does a shaft centerline plot tell an engineer?</h2>
+<p>For a conventional plain cylindrical journal bearing, the shaft is not expected to remain concentric with the bearing under load. Its eccentric operating position creates a converging lubricant wedge. The correct question is not “How do we force the shaft to the centre?” but “Where is the equilibrium shaft position, what minimum film thickness results, and can the film safely support the load?”</p>
+<p>Important exception: multi-lobed and tilting-pad bearings have intentionally preloaded geometry. They can form converging film regions even when the journal is geometrically concentric with the bearing housing. See <a href="/journal-bearing-types.html">Journal Bearing Types and Preload</a>.</p>
 <p>In a fluid-film journal bearing, the rotor does not normally operate exactly at the geometric centre of the bearing. Its average position is influenced by the machine's operating condition, bearing geometry, load and rotor-system characteristics. A shaft centerline view helps an engineer understand the radial location of that average position relative to a defined reference and the available bearing clearance.</p>
 <h2>What data is needed?</h2><ul>
 <li>X and Y proximity-probe DC gap readings for the relevant measurement condition.</li>
@@ -192,7 +218,7 @@
 <h3>Is shaft centerline analysis the same as an orbit plot?</h3><p>No. Average shaft centerline analysis uses the DC component of proximity-probe signals to assess mean shaft position. An orbit plot represents dynamic shaft motion using AC vibration information.</p>
 <h3>Does the rest position have to be at the bearing centre?</h3><p>No. The recorded mechanical rest/reference condition is the baseline. It should not be silently replaced with the bearing centre or another assumed coordinate.</p>
 <h3>Why does bearing-clearance geometry matter?</h3><p>The clearance boundary provides the geometric context for interpreting the calculated shaft position. The selected circular or elliptical representation should reflect the actual bearing data used in the assessment.</p>
-<p>For practical guidance, see <a href="/shaft-centerline-interpretation.html">How to Interpret Average Shaft Centerline Position</a>. To see how the measurement workflow is implemented, visit the <a href="/shaftvision-software.html">ShaftVision Average Shaft Centerline software page</a> or review the <a href="/dc-position-analysis.html">DC Position analysis guide</a>.</p><h2>Related engineering topics</h2><ul>
+<p>For practical guidance, see <a href="/shaft-centerline-interpretation.html">How to Interpret Average Shaft Centerline Position</a>. To see how the measurement workflow is implemented, visit the <a href="/shaftvision-software.html">ShaftVision Average Shaft Centerline software page</a> or review the <a href="/dc-position-analysis.html">DC Position analysis guide</a>.</p><h2>Related engineering topics</h2><p><a href="/journal-bearing-types.html">Explore journal-bearing designs, preload definitions and calculation examples →</a></p><ul>
 <li><a href="/dc-position-analysis.html">DC position analysis from proximity-probe signals</a></li>
 <li><a href="/shaft-position-monitoring.html">Shaft position monitoring in rotating machinery</a></li><li><a href="/journal-bearing-oil-film.html">Journal Bearing Oil Film and Shaft Position</a></li><li><a href="/proximity-probe-technology.html">Eddy-Current Proximity Probe Technology</a></li>
 <li><a href="/ruston-ta1750-field-balancing.html">Ruston TA-1750 field-balancing case study</a></li>
