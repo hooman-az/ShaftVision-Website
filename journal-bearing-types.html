@@ -88,11 +88,5 @@ main{padding:58px 0}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;le
 </main><footer><div class="wrap">© 2026 ShaftVision · <a href="/">Home</a> · <a href="mailto:alimoradzadeh.h@gmail.com">Contact</a></div></footer>
 <script>
 (function(){const cp=document.getElementById('cp'),cb=document.getElementById('cb'),out=document.getElementById('preload-result'),ex=document.getElementById('preload-explain');function calc(){const p=Number(cp.value),b=Number(cb.value);if(!(p>0)||!(b>=0)||b>p){out.textContent='Check clearance values';out.style.color='#ff8b83';ex.textContent='Cₚ must be positive and Cᵦ must be between zero and Cₚ for this conventional positive-preload calculation.';return;}const m=1-b/p;out.style.color='#f0c36e';out.textContent='m = '+m.toFixed(3)+' ('+(m*100).toFixed(1)+'%)';ex.textContent='The assembled clearance is '+(100*b/p).toFixed(1)+'% of the pad/lobe clearance.';}cp.addEventListener('input',calc);cb.addEventListener('input',calc);calc();})();
-</script><script>
-(function(){
-  var key='shaftvision_sitewide_total_visits_20261130';
-  fetch('https://countapi.mileshilliard.com/api/v1/hit/'+key,{method:'GET',mode:'cors',cache:'no-store'})
-    .catch(function(error){console.error('ShaftVision visit tracking:',error);});
-})();
 </script>
 </body></html>
