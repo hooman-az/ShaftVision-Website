@@ -41,6 +41,29 @@
 @keyframes film-shimmer{0%,100%{opacity:.52}50%{opacity:1}}
 @keyframes clearance-dash{to{stroke-dashoffset:-44}}
 @media(prefers-reduced-motion:reduce){.clearance-stage .journal,.clearance-stage .film-pulse,.clearance-stage .motion-path{animation:none}.clearance-stage .journal{transform:translate(17px,-13px)}}
+
+.clearance-checker{margin:40px 0;padding:24px;border:1px solid #385775;border-radius:16px;background:linear-gradient(145deg,#102943,#091a2b)}
+.clearance-checker h2{margin:0 0 8px}.clearance-checker .checker-intro{max-width:790px}
+.cc-controls{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+.cc-controls button{appearance:none;border:1px solid #47627c;background:#0a1b2d;color:#dce9f2;padding:10px 14px;border-radius:8px;font:600 13px/1.2 inherit;cursor:pointer}
+.cc-controls button[aria-pressed=true]{background:#55c5ed;color:#071426;border-color:#55c5ed}
+.cc-controls button:focus-visible{outline:3px solid #f0c36e;outline-offset:3px}
+.cc-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(220px,.75fr);gap:18px;align-items:center}
+.cc-diagram{background:#071426;border:1px solid #29425d;border-radius:12px;padding:8px;min-width:0}
+.cc-diagram svg{display:block;width:100%;height:auto}
+.cc-shaft-group{transition:transform .75s cubic-bezier(.2,.75,.25,1)}
+.cc-readout{background:#0a1b2d;border:1px solid #29425d;border-radius:12px;padding:18px}
+.cc-state{font-size:18px;font-weight:800;color:#f0c36e;margin:0 0 8px}
+.cc-readout p{font-size:14px}.cc-metric{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #29425d;color:#b3c4d4;font-size:13px}
+.cc-metric strong{color:#eef5fc;font-variant-numeric:tabular-nums}
+.cc-excess{color:#ff8b83!important}
+.cc-foot{font-size:12px;color:#9fb3c7;margin:16px 0 0}
+.cc-model-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.cc-model-row label{font-size:13px;color:#b3c4d4}
+.cc-model-row select{background:#071426;color:#eef5fc;border:1px solid #47627c;border-radius:7px;padding:9px}
+.cc-ellipse{display:none}.cc-diagram[data-model="ellipse"] .cc-circle{display:none}.cc-diagram[data-model="ellipse"] .cc-ellipse{display:block}
+@media(max-width:700px){.cc-layout{grid-template-columns:1fr}.clearance-checker{padding:17px}}
+@media(prefers-reduced-motion:reduce){.cc-shaft-group{transition:none}}
 </style><section class="clearance-visual" aria-labelledby="clearance-heading">
 <h2 id="clearance-heading">Inside the Journal Bearing: Clearance, Oil Film and Shaft Position</h2>
 <p class="visual-intro">Conceptual cross-section showing the shaft moving from a reference position to an offset running position within the bearing clearance.</p>
@@ -91,6 +114,80 @@
 <h2>Reading shaft position against bearing clearance</h2>
 <p>The calculated average shaft position should be interpreted from the entered mechanical reference and the actual bearing-clearance geometry. The bearing centre is not automatically the measurement origin, and the rest/reference position should remain visible as the baseline for the assessment.</p>
 <p>Clearance shape matters. A circular clearance model and an elliptical clearance model are different geometric assumptions; the model selected for an assessment should match the bearing information available. The radial position and its relationship to the applicable clearance boundary should be reviewed together, rather than relying on a single probe voltage or an unreferenced displacement value.</p>
+
+<section class="clearance-checker" id="clearance-checker" aria-labelledby="cc-title">
+<div class="eyebrow">STEP 5 · INTERACTIVE CLEARANCE ASSESSMENT</div>
+<h2 id="cc-title">Is the Average Shaft Position Within Bearing Clearance?</h2>
+<p class="checker-intro">Select an illustrative shaft position and clearance model. Watch the shaft centre move relative to the bearing centre and the entered clearance envelope. This is a geometric teaching aid—not a live calculation from your machine data.</p>
+<div class="cc-controls" role="group" aria-label="Choose illustrative shaft position">
+<button type="button" data-position="normal" aria-pressed="true">Within clearance</button>
+<button type="button" data-position="near" aria-pressed="false">Near boundary</button>
+<button type="button" data-position="outside" aria-pressed="false">Beyond boundary</button>
+</div>
+<div class="cc-layout">
+<div class="cc-diagram" data-model="circle">
+<svg viewBox="0 0 600 430" role="img" aria-labelledby="cc-svg-title cc-svg-desc">
+<title id="cc-svg-title">Interactive shaft position relative to bearing clearance</title>
+<desc id="cc-svg-desc">A journal bearing cross-section. A movable shaft centre is compared with a circular or elliptical allowable centre-position envelope. The selected position changes the shaft location.</desc>
+<defs>
+<radialGradient id="cc-housing-grad"><stop stop-color="#d8e4ed"/><stop offset=".35" stop-color="#819bad"/><stop offset="1" stop-color="#243e55"/></radialGradient>
+<radialGradient id="cc-shaft-grad"><stop stop-color="#f5fbff"/><stop offset=".55" stop-color="#9db3c3"/><stop offset="1" stop-color="#405d74"/></radialGradient>
+<filter id="cc-glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="300" cy="205" r="184" fill="url(#cc-housing-grad)" stroke="#d6e2eb" stroke-width="3"/>
+<circle cx="300" cy="205" r="164" fill="#071426" stroke="#a9bdcc" stroke-width="3"/>
+<circle cx="300" cy="205" r="104" fill="none" stroke="#e4b85e" stroke-width="2.5" stroke-dasharray="7 6" class="cc-circle"/>
+<ellipse cx="300" cy="205" rx="104" ry="80" fill="none" stroke="#e4b85e" stroke-width="2.5" stroke-dasharray="7 6" class="cc-ellipse"/>
+<path d="M300 30V380M125 205H475" stroke="#56718a" stroke-width="1" stroke-dasharray="3 8"/>
+<circle cx="300" cy="205" r="5" fill="#eef5fc"/>
+<g class="cc-shaft-group" id="cc-shaft-group" transform="translate(36 -28)">
+<circle cx="300" cy="205" r="60" fill="url(#cc-shaft-grad)" stroke="#eef5fc" stroke-width="3"/>
+<circle cx="300" cy="205" r="43" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="2"/>
+<circle cx="300" cy="205" r="5" fill="#f0c36e" stroke="#071426" stroke-width="1.5"/>
+</g>
+<path id="cc-vector" d="M300 205L336 177" stroke="#f0c36e" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+<text x="311" y="194" fill="#eef5fc" font-size="12">Bearing centre</text>
+<text x="300" y="414" text-anchor="middle" fill="#9fb3c7" font-size="12">CONCEPTUAL CROSS-SECTION · NOT TO SCALE</text>
+<text x="300" y="88" text-anchor="middle" fill="#f0c36e" font-size="11" font-weight="700">ENTERED CLEARANCE ENVELOPE</text>
+</svg>
+</div>
+<div class="cc-readout" aria-live="polite" aria-atomic="true">
+<p class="cc-state" id="cc-state">Within entered clearance</p>
+<p id="cc-description">The illustrative average shaft centre is inside the selected clearance boundary. This alone does not certify that the bearing is healthy.</p>
+<div class="cc-metric"><span>Position from bearing centre</span><strong id="cc-distance">22.6 units</strong></div>
+<div class="cc-metric"><span>Directional clearance limit</span><strong id="cc-limit">52.0 units</strong></div>
+<div class="cc-metric"><span>Excess beyond boundary</span><strong id="cc-excess">0.0 units</strong></div>
+<div class="cc-model-row"><label for="cc-model">Clearance geometry</label><select id="cc-model"><option value="circle">Circular</option><option value="ellipse">Elliptical</option></select></div>
+</div>
+</div>
+<div class="cc-foot">Illustrative units only. Circular and elliptical envelopes are distinct models; their dimensions must come from the actual bearing data. A point within the envelope is not a diagnosis of normal operation. A point outside it flags a geometric exceedance that requires verification of reference, probe polarity/angles, sensitivity, clearance inputs and machine condition.</div>
+</section>
+
+<script>
+(function(){
+ const root=document.getElementById('clearance-checker');if(!root)return;
+ const diagram=root.querySelector('.cc-diagram'),shaft=root.querySelector('#cc-shaft-group'),vector=root.querySelector('#cc-vector');
+ const state=root.querySelector('#cc-state'),desc=root.querySelector('#cc-description'),distanceEl=root.querySelector('#cc-distance'),limitEl=root.querySelector('#cc-limit'),excessEl=root.querySelector('#cc-excess'),model=root.querySelector('#cc-model');
+ const points={normal:{x:18,y:-14},near:{x:34,y:-24},outside:{x:56,y:-28}};
+ let selected='normal';
+ function update(){
+  const p=points[selected],dist=Math.hypot(p.x,p.y),ellipse=model.value==='ellipse';
+  const a=52,b=40,theta=Math.atan2(Math.abs(p.y),Math.abs(p.x));
+  const limit=ellipse?1/Math.sqrt((Math.cos(theta)/a)**2+(Math.sin(theta)/b)**2):52;
+  const excess=Math.max(0,dist-limit),outside=dist>limit;
+  const near=!outside&&dist/limit>=.78;
+  shaft.setAttribute('transform','translate('+(p.x*2)+' '+(p.y*2)+')');
+  vector.setAttribute('d','M300 205L'+(300+p.x*2)+' '+(205+p.y*2));
+  diagram.dataset.model=ellipse?'ellipse':'circle';
+  if(outside){state.textContent='Beyond entered clearance';state.style.color='#ff8b83';desc.textContent='The selected shaft-centre position lies outside the entered clearance envelope. This is a geometric exceedance—not, by itself, proof of a specific failure mode.';excessEl.classList.add('cc-excess');}
+  else if(near){state.textContent='Near clearance boundary';state.style.color='#f0c36e';desc.textContent='The position is approaching the selected clearance boundary. Review operating trends, measurement uncertainty and the machine-specific acceptance criteria.';excessEl.classList.remove('cc-excess');}
+  else{state.textContent='Within entered clearance';state.style.color='#78d6a2';desc.textContent='The illustrative average shaft centre is inside the selected clearance boundary. This alone does not certify that the bearing is healthy.';excessEl.classList.remove('cc-excess');}
+  distanceEl.textContent=dist.toFixed(1)+' units';limitEl.textContent=limit.toFixed(1)+' units';excessEl.textContent=excess.toFixed(1)+' units';
+ }
+ root.querySelectorAll('[data-position]').forEach(btn=>btn.addEventListener('click',()=>{selected=btn.dataset.position;root.querySelectorAll('[data-position]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));update();}));
+ model.addEventListener('change',update);update();
+})();
+</script>
 <h2>Questions engineers commonly ask</h2>
 <h3>Is shaft centerline analysis the same as an orbit plot?</h3><p>No. Average shaft centerline analysis uses the DC component of proximity-probe signals to assess mean shaft position. An orbit plot represents dynamic shaft motion using AC vibration information.</p>
 <h3>Does the rest position have to be at the bearing centre?</h3><p>No. The recorded mechanical rest/reference condition is the baseline. It should not be silently replaced with the bearing centre or another assumed coordinate.</p>
