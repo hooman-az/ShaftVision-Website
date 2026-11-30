@@ -109,5 +109,12 @@ p,li{color:var(--muted)}.lead{font-size:19px;max-width:850px}
 
 
 </footer>
+<script>
+(function(){
+  var key='shaftvision_sitewide_total_visits_20261130';
+  fetch('https://countapi.mileshilliard.com/api/v1/hit/'+key,{method:'GET',mode:'cors',cache:'no-store'})
+    .catch(function(error){console.error('ShaftVision visit tracking:',error);});
+})();
+</script>
 </body>
 </html>
