@@ -3,13 +3,16 @@ const http = require("node:http");
 const TARGET_ORIGIN = "https://shaftvision.com";
 
 const server = http.createServer((req, res) => {
-  // req.url contains the original path and query string. URL fragments
-  // are browser-side and are not sent in HTTP requests.
-  const requestPath = req.url || "/";
-  const destination = new URL(requestPath, TARGET_ORIGIN);
+  // HTTP requests do not carry URL fragments. Keep the original path and
+  // query string, but never allow the incoming request to change the host.
+  const requestTarget = req.url || "/";
+  const safeTarget =
+    requestTarget.startsWith("/") && !requestTarget.startsWith("//")
+      ? requestTarget
+      : "/";
 
   res.writeHead(301, {
-    Location: destination.toString(),
+    Location: TARGET_ORIGIN + safeTarget,
     "Cache-Control": "public, max-age=300",
     "X-Robots-Tag": "noindex"
   });
