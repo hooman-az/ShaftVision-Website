@@ -1,5 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>
+<script>
+/* Legacy-domain migration fallback: only redirect the former Render hostname. */
+if (window.location.hostname === "shaftvision-website.onrender.com") {
+  window.location.replace(
+    "https://shaftvision.com" +
+    window.location.pathname +
+    window.location.search +
+    window.location.hash
+  );
+}
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Journal Bearing & Oil Film | Shaft Position Engineering | ShaftVision</title>
 <meta name="description" content="Understand journal-bearing oil-film fundamentals, shaft eccentricity, clearance geometry and the limits of interpreting DC shaft position.">
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://shaftvision.com/journal-bearing-oil-film.html">

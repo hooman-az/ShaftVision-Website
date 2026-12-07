@@ -1,5 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>
+<script>
+/* Legacy-domain migration fallback: only redirect the former Render hostname. */
+if (window.location.hostname === "shaftvision-website.onrender.com") {
+  window.location.replace(
+    "https://shaftvision.com" +
+    window.location.pathname +
+    window.location.search +
+    window.location.hash
+  );
+}
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Journal Bearing Types, Hydrodynamic Wedges and Preload | ShaftVision</title>
 <meta name="description" content="Engineering guide to plain, elliptical, multi-lobe and tilting-pad journal bearings, hydrodynamic oil wedges, preload geometry and calculation examples.">
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://shaftvision.com/journal-bearing-types.html">
