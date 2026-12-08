@@ -226,7 +226,7 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
       for(const [key,value] of entries){
         const k=norm(key),n=num(value);
         if(n===null)continue;
-        if(/visitor/.test(k)&&!/total|alltime|percent|rate/.test(k))visitors=n;
+        if(k==="unique")visitors=n;
         if(["hits","hit","pageviews","views","pagehits"].includes(k))hits=n;
       }
       if(visitors!==null||hits!==null)rows.push({date:dateEntry[1].slice(0,10),visitors,hits});
@@ -239,23 +239,8 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
     return [...byDate.values()].sort((x,y)=>x.date.localeCompare(y.date));
   }
   function totalsVisitors(data){
-    let result=null;
-    walk(data,x=>{
-      if(result!==null||Array.isArray(x))return;
-      const entries=Object.entries(x);
-      for(const [key,value] of entries){
-        const k=norm(key),n=num(value);
-        if(n!==null&&/visitor/.test(k)&&/(total|alltime)/.test(k)){result=n;return;}
-      }
-      const totals=entries.find(([key,value])=>norm(key)==="totals"&&value&&typeof value==="object");
-      if(totals){
-        for(const [key,value] of Object.entries(totals[1])){
-          const k=norm(key),n=num(value);
-          if(n!==null&&/visitor/.test(k)){result=n;return;}
-        }
-      }
-    });
-    return result;
+    const totals=data&&data.totals;
+    return totals&&typeof totals==="object"?num(totals.unique):null;
   }
   function set(key,value){
     const el=document.getElementById(ids[key]);
