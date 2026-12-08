@@ -217,15 +217,12 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
   function dailyRows(data){
     const rows=[];
     walk(data,x=>{
-      if(!Array.isArray(x))return;
-      for(const row of x){
-        if(!row||typeof row!=="object"||Array.isArray(row))continue;
-        const e=Object.entries(row);
-        const date=e.find(([k,v])=>["date","day","datum"].includes(norm(k))&&typeof v==="string");
-        const visitors=e.find(([k,v])=>["visitors","visitor"].includes(norm(k))&&num(v)!==null);
-        const hits=e.find(([k,v])=>["hits","pageviews","views"].includes(norm(k))&&num(v)!==null);
-        if(date&&(visitors||hits))rows.push({date:date[1].slice(0,10),visitors:visitors?num(visitors[1]):null,hits:hits?num(hits[1]):null});
-      }
+      if(Array.isArray(x))return;
+      const e=Object.entries(x);
+      const date=e.find(([k,v])=>["date","day","datum","period"].includes(norm(k))&&typeof v==="string"&&/^\\d{4}-\\d{2}-\\d{2}/.test(v));
+      const visitors=e.find(([k,v])=>["visitors","visitor","uniquevisitors","dailyvisitors","visitorcount"].includes(norm(k))&&num(v)!==null);
+      const hits=e.find(([k,v])=>["hits","pageviews","views","pagehits"].includes(norm(k))&&num(v)!==null);
+      if(date&&(visitors||hits))rows.push({date:date[1].slice(0,10),visitors:visitors?num(visitors[1]):null,hits:hits?num(hits[1]):null});
     });
     const unique=new Map();for(const r of rows)unique.set(r.date,r);
     return [...unique.values()].sort((x,y)=>x.date.localeCompare(y.date));
@@ -236,12 +233,12 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
       if(result!==null||Array.isArray(x))return;
       for(const [k,v] of Object.entries(x)){
         if(norm(k)==="totals"&&v&&typeof v==="object"){
-          result=num(v.visitors??v.visitor??v.total_visitors??v.totalVisitors);
+          result=num(v.unique_visitors??v.uniqueVisitors??v.visitors??v.visitor??v.total_visitors??v.totalVisitors);
           if(result!==null)return;
         }
       }
       for(const [k,v] of Object.entries(x)){
-        if(["totalvisitors","visitorstotal","alltimevisitors","alltimevisitor"].includes(norm(k))&&num(v)!==null){result=num(v);return;}
+        if(["totaluniquevisitors","uniquevisitorstotal","totalvisitors","visitorstotal","alltimevisitors","alltimevisitor"].includes(norm(k))&&num(v)!==null){result=num(v);return;}
       }
     });
     return result;
@@ -259,8 +256,9 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
       .then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();})
       .then(data=>{
         const rows=dailyRows(data);
-        const now=new Date(),today=dateKey(now),yesterday=dateKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()-1));
-        const t=rows.find(r=>r.date===today),y=rows.find(r=>r.date===yesterday);
+        const latest=rows.length?rows[rows.length-1]:null;
+        const previous=rows.length>1?rows[rows.length-2]:null;
+        const t=latest,y=previous;
         let total=totalsVisitors(data);
         if(total===null){
           walk(data,x=>{
