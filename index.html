@@ -174,10 +174,10 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
       <p>Real visitor figures recorded by Stats4U.</p>
     </div>
     <div class="visitor-stats-grid" aria-live="polite">
-      <article class="visitor-stat-card"><span class="visitor-stat-label">Online now</span><strong id="sv-stat-online">—</strong><small>Visitors currently online</small></article>
-      <article class="visitor-stat-card"><span class="visitor-stat-label">Today</span><strong id="sv-stat-today">—</strong><small>Visitors today</small></article>
-      <article class="visitor-stat-card"><span class="visitor-stat-label">Yesterday</span><strong id="sv-stat-yesterday">—</strong><small>Visitors yesterday</small></article>
-      <article class="visitor-stat-card"><span class="visitor-stat-label">Total</span><strong id="sv-stat-total">—</strong><small>All-time visitor count</small></article>
+      <article class="visitor-stat-card"><span class="visitor-stat-label">Page views today</span><strong id="sv-stat-hits-today">—</strong><small>Recorded page loads</small></article>
+      <article class="visitor-stat-card"><span class="visitor-stat-label">Visitors today</span><strong id="sv-stat-today">—</strong><small>Unique daily visitors</small></article>
+      <article class="visitor-stat-card"><span class="visitor-stat-label">Visitors yesterday</span><strong id="sv-stat-yesterday">—</strong><small>Unique daily visitors</small></article>
+      <article class="visitor-stat-card"><span class="visitor-stat-label">Total visitors</span><strong id="sv-stat-total">—</strong><small>All-time recorded visitors</small></article>
     </div>
     <div class="visitor-stat-footer"><span id="sv-stat-status">Loading live statistics…</span><a href="https://www.stats4u.net/live/1804136526" target="_blank" rel="noopener noreferrer">Detailed visitor report ↗</a></div>
   </div>
@@ -201,50 +201,83 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
 <script>
 (function(){
   const endpoint="https://www.stats4u.net/live/1804136526/stats.json";
-  const numberFormat=new Intl.NumberFormat();
-  const ids={online:"sv-stat-online",today:"sv-stat-today",yesterday:"sv-stat-yesterday",total:"sv-stat-total"};
+  const fmt=new Intl.NumberFormat();
   const status=document.getElementById("sv-stat-status");
-  function normalise(key){return String(key).toLowerCase().replace(/[^a-z0-9]/g,"");}
-  function findNumber(data,aliases){
-    const wanted=new Set(aliases.map(normalise));
-    const queue=[data];let seen=0;
-    while(queue.length&&seen<500){
-      const item=queue.shift();seen++;
-      if(!item||typeof item!=="object")continue;
-      for(const [key,value] of Object.entries(item)){
-        if(wanted.has(normalise(key))){
-          if(typeof value==="number"&&Number.isFinite(value))return value;
-          if(typeof value==="string"&&value.trim()!==""&&Number.isFinite(Number(value)))return Number(value);
-        }
-      }
-      for(const value of Object.values(item))if(value&&typeof value==="object")queue.push(value);
+  const ids={"hits-today":"sv-stat-hits-today",today:"sv-stat-today",yesterday:"sv-stat-yesterday",total:"sv-stat-total"};
+  const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,"");
+  const num=v=>typeof v==="number"&&Number.isFinite(v)?v:typeof v==="string"&&v.trim()!==""&&Number.isFinite(Number(v.replace(/[, ]/g,"")))?Number(v.replace(/[, ]/g,"")):null;
+  function walk(root,fn){
+    const q=[root],seen=new Set();let n=0;
+    while(q.length&&n++<5000){
+      const x=q.shift();if(!x||typeof x!=="object"||seen.has(x))continue;seen.add(x);
+      fn(x);
+      for(const v of Object.values(x))if(v&&typeof v==="object")q.push(v);
     }
-    return null;
   }
-  function show(key,value){
-    if(value===null)return false;
-    document.getElementById(ids[key]).textContent=numberFormat.format(value);
-    return true;
-  }
-  function loadStats(){
-  fetch(endpoint,{mode:"cors",credentials:"omit"})
-    .then(function(response){if(!response.ok)throw new Error("Stats unavailable");return response.json();})
-    .then(function(data){
-      const found=[
-        show("online",findNumber(data,["online","online_now","onlinenow","currently_online","current_online"])),
-        show("today",findNumber(data,["today_visitors","visitors_today","todayVisitors","visitorsToday","today"])),
-        show("yesterday",findNumber(data,["yesterday_visitors","visitors_yesterday","yesterdayVisitors","visitorsYesterday","yesterday"])),
-        show("total",findNumber(data,["total_visitors","visitors_total","counter_total","totalVisitors","visitorsTotal","counterTotal","total"]))
-      ];
-      if(found.every(Boolean))status.textContent="Live data · Stats4U";
-      else status.textContent="Some figures are not available; open the detailed report for the full statistics.";
-    })
-    .catch(function(){
-      status.textContent="Live figures could not be loaded right now. Please open the detailed report.";
+  function dailyRows(data){
+    const rows=[];
+    walk(data,x=>{
+      if(!Array.isArray(x))return;
+      for(const row of x){
+        if(!row||typeof row!=="object"||Array.isArray(row))continue;
+        const e=Object.entries(row);
+        const date=e.find(([k,v])=>["date","day","datum"].includes(norm(k))&&typeof v==="string");
+        const visitors=e.find(([k,v])=>["visitors","visitor"].includes(norm(k))&&num(v)!==null);
+        const hits=e.find(([k,v])=>["hits","pageviews","views"].includes(norm(k))&&num(v)!==null);
+        if(date&&(visitors||hits))rows.push({date:date[1].slice(0,10),visitors:visitors?num(visitors[1]):null,hits:hits?num(hits[1]):null});
+      }
     });
+    const unique=new Map();for(const r of rows)unique.set(r.date,r);
+    return [...unique.values()].sort((x,y)=>x.date.localeCompare(y.date));
   }
-  loadStats();
-  window.setInterval(loadStats,300000);
+  function totalsVisitors(data){
+    let result=null;
+    walk(data,x=>{
+      if(result!==null||Array.isArray(x))return;
+      const keys=Object.keys(x).map(norm);
+      if(keys.includes("visitors")||keys.includes("visitor")){
+        const v=x.visitors??x.visitor;
+        if(num(v)!==null)result=num(v);
+      }
+    });
+    return result;
+  }
+  function set(key,value){
+    const el=document.getElementById(ids[key]);
+    if(value===null||value===undefined){el.textContent="—";return false;}
+    el.textContent=fmt.format(value);return true;
+  }
+  function dateKey(d){
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+  function load(){
+    fetch(endpoint,{mode:"cors",credentials:"omit",cache:"no-store"})
+      .then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();})
+      .then(data=>{
+        const rows=dailyRows(data);
+        const now=new Date(),today=dateKey(now),yesterday=dateKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()-1));
+        const t=rows.find(r=>r.date===today),y=rows.find(r=>r.date===yesterday);
+        let total=totalsVisitors(data);
+        if(total===null){
+          walk(data,x=>{
+            if(total!==null||Array.isArray(x))return;
+            for(const [k,v] of Object.entries(x)){
+              if(["totalvisitors","visitorstotal","alltimevisitors","alltimevisitor"].includes(norm(k))&&num(v)!==null){total=num(v);break;}
+            }
+          });
+        }
+        const ok=[
+          set("hits-today",t?.hits??null),
+          set("today",t?.visitors??null),
+          set("yesterday",y?.visitors??null),
+          set("total",total)
+        ];
+        status.textContent=ok.every(Boolean)?"Live statistics · Stats4U":"Some figures are not present in the selected Stats4U export. Open the detailed report for the full data.";
+      })
+      .catch(()=>{status.textContent="Stats4U data temporarily unavailable. Open the detailed visitor report.";});
+  }
+  load();
+  window.setInterval(load,300000);
 })();
 </script>
 <!-- Stats4U #1804136526 · Live JSON statistics: https://www.stats4u.net/live/1804136526/stats.json -->
