@@ -216,30 +216,43 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
   }
   function dailyRows(data){
     const rows=[];
+    const dateKeys=new Set(["date","day","datum","period"]);
     walk(data,x=>{
       if(Array.isArray(x))return;
-      const e=Object.entries(x);
-      const date=e.find(([k,v])=>["date","day","datum","period"].includes(norm(k))&&typeof v==="string"&&/^\d{4}-\d{2}-\d{2}/.test(v));
-      const visitors=e.find(([k,v])=>["visitors","visitor","uniquevisitors","dailyvisitors","visitorcount"].includes(norm(k))&&num(v)!==null);
-      const hits=e.find(([k,v])=>["hits","pageviews","views","pagehits"].includes(norm(k))&&num(v)!==null);
-      if(date&&(visitors||hits))rows.push({date:date[1].slice(0,10),visitors:visitors?num(visitors[1]):null,hits:hits?num(hits[1]):null});
+      const entries=Object.entries(x);
+      const dateEntry=entries.find(([k,v])=>dateKeys.has(norm(k))&&typeof v==="string"&&/^\\d{4}-\\d{2}-\\d{2}/.test(v));
+      if(!dateEntry)return;
+      let visitors=null,hits=null;
+      for(const [key,value] of entries){
+        const k=norm(key),n=num(value);
+        if(n===null)continue;
+        if(/visitor/.test(k)&&!/total|alltime|percent|rate/.test(k))visitors=n;
+        if(["hits","hit","pageviews","views","pagehits"].includes(k))hits=n;
+      }
+      if(visitors!==null||hits!==null)rows.push({date:dateEntry[1].slice(0,10),visitors,hits});
     });
-    const unique=new Map();for(const r of rows)unique.set(r.date,r);
-    return [...unique.values()].sort((x,y)=>x.date.localeCompare(y.date));
+    const byDate=new Map();
+    for(const row of rows){
+      const old=byDate.get(row.date)||{date:row.date,visitors:null,hits:null};
+      byDate.set(row.date,{date:row.date,visitors:row.visitors??old.visitors,hits:row.hits??old.hits});
+    }
+    return [...byDate.values()].sort((x,y)=>x.date.localeCompare(y.date));
   }
   function totalsVisitors(data){
     let result=null;
     walk(data,x=>{
       if(result!==null||Array.isArray(x))return;
-      for(const [k,v] of Object.entries(x)){
-        if(norm(k)==="totals"&&v&&typeof v==="object"){
-          for(const [tk,tv] of Object.entries(v)){
-            if(["uniquevisitors","visitors","visitor","totalvisitors","alltimevisitors"].includes(norm(tk))&&num(tv)!==null){result=num(tv);return;}
-          }
-        }
+      const entries=Object.entries(x);
+      for(const [key,value] of entries){
+        const k=norm(key),n=num(value);
+        if(n!==null&&/visitor/.test(k)&&/(total|alltime)/.test(k)){result=n;return;}
       }
-      for(const [k,v] of Object.entries(x)){
-        if(["totaluniquevisitors","uniquevisitorstotal","totalvisitors","visitorstotal","alltimevisitors","alltimevisitor"].includes(norm(k))&&num(v)!==null){result=num(v);return;}
+      const totals=entries.find(([key,value])=>norm(key)==="totals"&&value&&typeof value==="object");
+      if(totals){
+        for(const [key,value] of Object.entries(totals[1])){
+          const k=norm(key),n=num(value);
+          if(n!==null&&/visitor/.test(k)){result=n;return;}
+        }
       }
     });
     return result;
@@ -257,9 +270,11 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
       .then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();})
       .then(data=>{
         const rows=dailyRows(data);
-        const latest=rows.length?rows[rows.length-1]:null;
-        const previous=rows.length>1?rows[rows.length-2]:null;
-        const t=latest,y=previous;
+        const now=new Date();
+        const isoDay=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+        const todayKey=isoDay(now),yesterdayDate=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1),yesterdayKey=isoDay(yesterdayDate);
+        const t=rows.find(row=>row.date===todayKey)||null;
+        const y=rows.find(row=>row.date===yesterdayKey)||null;
         let total=totalsVisitors(data);
         if(total===null){
           walk(data,x=>{
