@@ -219,7 +219,7 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
     walk(data,x=>{
       if(Array.isArray(x))return;
       const e=Object.entries(x);
-      const date=e.find(([k,v])=>["date","day","datum","period"].includes(norm(k))&&typeof v==="string"&&/^\\d{4}-\\d{2}-\\d{2}/.test(v));
+      const date=e.find(([k,v])=>["date","day","datum","period"].includes(norm(k))&&typeof v==="string"&&/^\d{4}-\d{2}-\d{2}/.test(v));
       const visitors=e.find(([k,v])=>["visitors","visitor","uniquevisitors","dailyvisitors","visitorcount"].includes(norm(k))&&num(v)!==null);
       const hits=e.find(([k,v])=>["hits","pageviews","views","pagehits"].includes(norm(k))&&num(v)!==null);
       if(date&&(visitors||hits))rows.push({date:date[1].slice(0,10),visitors:visitors?num(visitors[1]):null,hits:hits?num(hits[1]):null});
@@ -233,8 +233,9 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
       if(result!==null||Array.isArray(x))return;
       for(const [k,v] of Object.entries(x)){
         if(norm(k)==="totals"&&v&&typeof v==="object"){
-          result=num(v.unique_visitors??v.uniqueVisitors??v.visitors??v.visitor??v.total_visitors??v.totalVisitors);
-          if(result!==null)return;
+          for(const [tk,tv] of Object.entries(v)){
+            if(["uniquevisitors","visitors","visitor","totalvisitors","alltimevisitors"].includes(norm(tk))&&num(tv)!==null){result=num(tv);return;}
+          }
         }
       }
       for(const [k,v] of Object.entries(x)){
