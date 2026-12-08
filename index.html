@@ -181,7 +181,7 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
     </div>
     <div class="visitor-stat-footer"><span id="sv-stat-status">Loading live statistics…</span><a href="https://www.stats4u.net/live/1804136526" target="_blank" rel="noopener noreferrer">Detailed visitor report ↗</a></div>
   </div>
-  <img src="https://www.stats4u.net/c/1804136526-981.png" alt="" aria-hidden="true" width="1" height="1" loading="eager" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+  <script src="https://www.stats4u.net/s4u.js" data-id="1804136526" data-style="981" async></script>
 </section>
 <style>
 #visitor-statistics{padding:48px 0;background:linear-gradient(135deg,#08182b,#102b43);border-top:1px solid #29425d;border-bottom:1px solid #29425d}
@@ -226,6 +226,7 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
     document.getElementById(ids[key]).textContent=numberFormat.format(value);
     return true;
   }
+  function loadStats(){
   fetch(endpoint,{mode:"cors",credentials:"omit"})
     .then(function(response){if(!response.ok)throw new Error("Stats unavailable");return response.json();})
     .then(function(data){
@@ -241,6 +242,9 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
     .catch(function(){
       status.textContent="Live figures could not be loaded right now. Please open the detailed report.";
     });
+  }
+  loadStats();
+  window.setInterval(loadStats,300000);
 })();
 </script>
 <!-- Stats4U #1804136526 · Live JSON statistics: https://www.stats4u.net/live/1804136526/stats.json -->
