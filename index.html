@@ -220,7 +220,7 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
     walk(data,x=>{
       if(Array.isArray(x))return;
       const entries=Object.entries(x);
-      const dateEntry=entries.find(([k,v])=>dateKeys.has(norm(k))&&typeof v==="string"&&/^\\d{4}-\\d{2}-\\d{2}/.test(v));
+      const dateEntry=entries.find(([k,v])=>dateKeys.has(norm(k))&&typeof v==="string"&&/^\d{4}-\d{2}-\d{2}/.test(v));
       if(!dateEntry)return;
       let visitors=null,hits=null;
       for(const [key,value] of entries){
