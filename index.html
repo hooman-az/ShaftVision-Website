@@ -231,9 +231,9 @@ footer{padding:30px 0;color:#8ea5ba;font-size:13px;border-top:1px solid var(--li
     .then(function(data){
       const found=[
         show("online",findNumber(data,["online","online_now","onlinenow","currently_online","current_online"])),
-        show("today",findNumber(data,["today_visitors","visitors_today","todayVisitors","visitorsToday"])),
-        show("yesterday",findNumber(data,["yesterday_visitors","visitors_yesterday","yesterdayVisitors","visitorsYesterday"])),
-        show("total",findNumber(data,["total_visitors","visitors_total","counter_total","totalVisitors","visitorsTotal","counterTotal"]))
+        show("today",findNumber(data,["today_visitors","visitors_today","todayVisitors","visitorsToday","today"])),
+        show("yesterday",findNumber(data,["yesterday_visitors","visitors_yesterday","yesterdayVisitors","visitorsYesterday","yesterday"])),
+        show("total",findNumber(data,["total_visitors","visitors_total","counter_total","totalVisitors","visitorsTotal","counterTotal","total"]))
       ];
       if(found.every(Boolean))status.textContent="Live data · Stats4U";
       else status.textContent="Some figures are not available; open the detailed report for the full statistics.";
