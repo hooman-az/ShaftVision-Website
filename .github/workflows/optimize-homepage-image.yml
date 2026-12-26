@@ -7,6 +7,7 @@ on:
     paths:
       - .github/workflows/optimize-homepage-image.yml
       - founder-shaftvision.png
+      - index.html
 
 permissions:
   contents: write
