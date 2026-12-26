@@ -1,0 +1,70 @@
+name: Optimize homepage hero image
+
+on:
+  push:
+    branches:
+      - performance/mobile-homepage-lcp
+    paths:
+      - .github/workflows/optimize-homepage-image.yml
+      - founder-shaftvision.png
+      - index.html
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: performance/mobile-homepage-lcp
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install image processor
+        run: npm install --no-save sharp
+      - name: Generate responsive AVIF and WebP variants
+        run: |
+          node <<'NODE'
+          const sharp = require('sharp');
+          const input = 'founder-shaftvision.png';
+          const widths = [640, 960, 1536];
+          (async () => {
+            const meta = await sharp(input).metadata();
+            if (!meta.width || !meta.height) throw new Error('Could not read source image dimensions');
+            for (const width of widths) {
+              const actualWidth = Math.min(width, meta.width);
+              const base = sharp(input).resize({ width: actualWidth, withoutEnlargement: true });
+              await base.clone().webp({ quality: 78, effort: 5 }).toFile(`founder-shaftvision-${actualWidth}.webp`);
+              await base.clone().avif({ quality: 50, effort: 5 }).toFile(`founder-shaftvision-${actualWidth}.avif`);
+            }
+            console.log('Source:', meta.width, 'x', meta.height);
+          })().catch(err => { console.error(err); process.exit(1); });
+          NODE
+      - name: Update responsive hero markup
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text()
+          old = '<img class="hero-photo" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async" src="/founder-shaftvision.png"'
+          new = '<picture class="hero-picture"><source type="image/avif" srcset="/founder-shaftvision-640.avif 640w, /founder-shaftvision-960.avif 960w, /founder-shaftvision-1536.avif 1536w" sizes="(max-width: 800px) calc(100vw - 44px), 55vw"><source type="image/webp" srcset="/founder-shaftvision-640.webp 640w, /founder-shaftvision-960.webp 960w, /founder-shaftvision-1536.webp 1536w" sizes="(max-width: 800px) calc(100vw - 44px), 55vw"><img class="hero-photo" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async" src="/founder-shaftvision.png"'
+          if old not in s:
+            raise SystemExit('Expected hero image markup was not found; refusing to alter the page.')
+          s = s.replace(old, new, 1)
+          marker = 'alt="Hooman Alimoradzadeh, Founder, Designer and Owner of ShaftVision, beside a cutaway gas compressor with a babbitt sliding bearing, perpendicular non-contact X and Y eddy-current probes, and the ShaftVision laptop display">'
+          if marker not in s:
+            raise SystemExit('Expected hero image alt text was not found; refusing to close picture element.')
+          s = s.replace(marker, marker + '</picture>', 1)
+          p.write_text(s)
+          PY
+      - name: Commit optimized assets and markup
+        run: |
+          rm -f .github/workflows/optimize-homepage-image.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Optimize responsive homepage hero image"
+          git push origin performance/mobile-homepage-lcp
